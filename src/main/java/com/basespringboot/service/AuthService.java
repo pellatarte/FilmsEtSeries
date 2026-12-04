@@ -2,13 +2,13 @@ package com.basespringboot.service;
 
 import com.basespringboot.dto.LoginDTO;
 import com.basespringboot.dto.RegisterDTO;
-import com.basespringboot.dto.UserDTO;
+import com.basespringboot.dto.UtilisateurDTO;
 
 public interface AuthService {
 
-    /** Inscrit un utilisateur : mot de passe haché (BCrypt) puis enregistrement en base. */
-    UserDTO inscrire(RegisterDTO dto);
+    /** Registers a user: hashes the password (BCrypt), then saves the user to the database. */
+    UtilisateurDTO inscrire(RegisterDTO dto);
 
-    /** Vérifie les identifiants. 401 si invalides. */
-    UserDTO verifierIdentifiants(LoginDTO dto);
+    /** Verifies the credentials. Returns 401 if they are invalid. */
+    UtilisateurDTO verifierIdentifiants(LoginDTO dto);
 }

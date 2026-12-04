@@ -19,26 +19,26 @@ public class GenreController {
         this.genreService = genreService;
     }
 
-    // READ - Récupérer tous les genres
+    // READ - Retrieve all genres
     @GetMapping
     public List<GenreDTO> getAll() {
         return genreService.findAll();
     }
 
-    // READ - Récupérer un genre par ID
+    // READ - Retrieve a genre by ID
     @GetMapping("/{id}")
     public GenreDTO getById(@PathVariable Long id) {
         return genreService.findById(id);
     }
 
-    // CREATE - Ajouter un genre
+    // CREATE - Add a genre
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public GenreDTO create(@Valid @RequestBody GenreDTO dto) {
         return genreService.create(dto);
     }
 
-    // UPDATE - Modifier un genre
+    // UPDATE - Modify a genre
     @PutMapping("/{id}")
     public GenreDTO update(
             @PathVariable Long id,
@@ -46,7 +46,7 @@ public class GenreController {
         return genreService.update(id, dto);
     }
 
-    // DELETE - Supprimer un genre
+    // DELETE - Delete a genre
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {

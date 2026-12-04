@@ -20,26 +20,26 @@ public class SerieController {
         this.serieService = serieService;
     }
 
-    // READ - Récupérer toutes les séries
+    // READ - Retrieve all series
     @GetMapping
     public List<SerieDTO> getAll() {
         return serieService.getAll();
     }
 
-    // READ - Récupérer une série par ID
+    // READ - Retrieve a series by ID
     @GetMapping("/{id}")
     public SerieDTO getById(@PathVariable Long id) {
         return serieService.getById(id);
     }
 
-    // CREATE - Ajouter une série
+    // CREATE - Add a series
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public SerieDTO create(@Valid @RequestBody SerieDTO serieDTO) {
         return serieService.create(serieDTO);
     }
 
-    // UPDATE - Modifier une série
+    // UPDATE - Modify a series
     @PutMapping("/{id}")
     public SerieDTO update(
             @PathVariable Long id,
@@ -47,7 +47,7 @@ public class SerieController {
         return serieService.update(id, serieDTO);
     }
 
-    // DELETE - Supprimer une série
+    // DELETE - Delete a series
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {

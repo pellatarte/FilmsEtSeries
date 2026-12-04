@@ -2,9 +2,9 @@ package com.basespringboot.service;
 
 import com.basespringboot.dto.LoginDTO;
 import com.basespringboot.dto.RegisterDTO;
-import com.basespringboot.dto.UserDTO;
-import com.basespringboot.entity.User;
-import com.basespringboot.repository.UserRepository;
+import com.basespringboot.dto.UtilisateurDTO;
+import com.basespringboot.entity.Utilisateur;
+import com.basespringboot.repository.UtilisateurRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -15,16 +15,16 @@ import org.springframework.web.server.ResponseStatusException;
 @Transactional
 public class AuthServiceImpl implements AuthService {
 
-    private final UserRepository userRepository;
+    private final UtilisateurRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public AuthServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public AuthServiceImpl(UtilisateurRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
     @Override
-    public UserDTO inscrire(RegisterDTO dto) {
+    public UtilisateurDTO inscrire(RegisterDTO dto) {
         String email = dto.email().trim().toLowerCase();
 
         if (userRepository.existsByEmail(email)) {
@@ -34,20 +34,20 @@ public class AuthServiceImpl implements AuthService {
             );
         }
 
-        User user = new User();
+        Utilisateur user = new Utilisateur();
         user.setUsername(dto.username().trim());
         user.setEmail(email);
-        user.setPassword(passwordEncoder.encode(dto.password())); // jamais en clair
+        user.setPassword(passwordEncoder.encode(dto.password())); // never stored as plain text
         return versDTO(userRepository.save(user));
     }
 
     @Override
     @Transactional(readOnly = true)
-    public UserDTO verifierIdentifiants(LoginDTO dto) {
+    public UtilisateurDTO verifierIdentifiants(LoginDTO dto) {
         String email = dto.email().trim().toLowerCase();
 
-        // Même message dans les deux cas : on ne révèle pas si l'email existe
-        User user = userRepository.findByEmail(email)
+        // Use the same message in both cases so we do not reveal whether the email exists
+        Utilisateur user = userRepository.findByEmail(email)
                 .orElseThrow(this::identifiantsInvalides);
 
         if (!passwordEncoder.matches(dto.password(), user.getPassword())) {
@@ -60,7 +60,7 @@ public class AuthServiceImpl implements AuthService {
         return new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Identifiants invalides");
     }
 
-    private UserDTO versDTO(User user) {
-        return new UserDTO(user.getId(), user.getUsername(), user.getEmail());
+    private UtilisateurDTO versDTO(Utilisateur user) {
+        return new UtilisateurDTO(user.getIdUtilisateur(), user.getNom(), user.getEmail());
     }
 }

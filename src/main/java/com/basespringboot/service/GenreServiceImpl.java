@@ -21,7 +21,7 @@ public class GenreServiceImpl implements GenreService {
         this.genreRepository = genreRepository;
     }
 
-    // READ - Récupérer tous les genres
+    // READ - Retrieve all genres
     @Override
     public List<GenreDTO> findAll() {
         return genreRepository.findAll()
@@ -30,13 +30,13 @@ public class GenreServiceImpl implements GenreService {
                 .toList();
     }
 
-    // READ - Récupérer un genre par ID
+    // READ - Retrieve a genre by ID
     @Override
     public GenreDTO findById(Long id) {
         return toDto(getGenreOrThrow(id));
     }
 
-    // CREATE - Ajouter un genre
+    // CREATE - Add a genre
     @Override
     public GenreDTO create(GenreDTO dto) {
         Genre genre = toEntity(dto);
@@ -44,7 +44,7 @@ public class GenreServiceImpl implements GenreService {
         return toDto(saved);
     }
 
-    // UPDATE - Modifier un genre
+    // UPDATE - Modify a genre
     @Override
     public GenreDTO update(Long id, GenreDTO dto) {
         Genre genre = getGenreOrThrow(id);
@@ -56,7 +56,7 @@ public class GenreServiceImpl implements GenreService {
         return toDto(saved);
     }
 
-    // DELETE - Supprimer un genre
+    // DELETE - Delete a genre
     @Override
     public void delete(Long id) {
         Genre genre = getGenreOrThrow(id);
@@ -73,7 +73,7 @@ public class GenreServiceImpl implements GenreService {
         genreRepository.delete(genre);
     }
 
-    // Convertir une entité en DTO
+    // Convert an entity to a DTO
     private GenreDTO toDto(Genre genre) {
         return new GenreDTO(
                 genre.getId(),
@@ -82,7 +82,7 @@ public class GenreServiceImpl implements GenreService {
         );
     }
 
-    // Convertir un DTO en entité
+    // Convert a DTO to an entity
     private Genre toEntity(GenreDTO dto) {
         Genre genre = new Genre();
 
@@ -92,7 +92,7 @@ public class GenreServiceImpl implements GenreService {
         return genre;
     }
 
-    // Vérifier si le genre existe
+    // Check whether the genre exists
     private Genre getGenreOrThrow(Long id) {
         return genreRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(

@@ -26,7 +26,7 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    /** Sert à enregistrer le SecurityContext dans la session HTTP après le login. */
+    /** Stores the SecurityContext in the HTTP session after login. */
     @Bean
     public SecurityContextRepository securityContextRepository() {
         return new HttpSessionSecurityContextRepository();
@@ -35,34 +35,34 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        // Token CSRF chargé à chaque requête : le cookie XSRF-TOKEN est posé dès la 1re réponse
+        // CSRF token loaded on every request: the XSRF-TOKEN cookie is set with the first response
         CsrfTokenRequestAttributeHandler csrfHandler = new CsrfTokenRequestAttributeHandler();
         csrfHandler.setCsrfRequestAttributeName(null);
 
         http
-            // CSRF : cookie XSRF-TOKEN lisible par le client, à renvoyer dans le header X-XSRF-TOKEN
+            // CSRF: the XSRF-TOKEN cookie is readable by the client and must be sent in the X-XSRF-TOKEN header
             .csrf(csrf -> csrf
                 .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                 .csrfTokenRequestHandler(csrfHandler)
                 .ignoringRequestMatchers("/auth/register", "/auth/login")
             )
 
-            // Routes publiques / protégées
+            // Public / protected routes
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/auth/register", "/auth/login").permitAll()
                 .requestMatchers("/error").permitAll()
-                // Lecture du catalogue publique (décommente si l'équipe le veut) :
+                // Public catalog access (uncomment if desired):
                 // .requestMatchers(HttpMethod.GET, "/films/**", "/series/**", "/genres/**").permitAll()
                 .anyRequest().authenticated()
             )
 
-            // Authentification par session (cookie JSESSIONID)
+            // Session-based authentication (JSESSIONID cookie)
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                 .sessionFixation(fix -> fix.changeSessionId())
             )
 
-            // API REST : 401 au lieu d'une redirection vers une page de login
+            // REST API: return 401 instead of redirecting to a login page
             .exceptionHandling(ex -> ex
                 .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
             )

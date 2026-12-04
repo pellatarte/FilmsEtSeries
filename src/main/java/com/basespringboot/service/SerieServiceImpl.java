@@ -28,7 +28,7 @@ public class SerieServiceImpl implements SerieService {
         this.genreRepository = genreRepository;
     }
 
-    // READ - Récupérer toutes les séries
+    // READ - Retrieve all series
     @Override
     public List<SerieDTO> getAll() {
         return serieRepository.findAll().stream()
@@ -36,13 +36,13 @@ public class SerieServiceImpl implements SerieService {
                 .collect(Collectors.toList());
     }
 
-    // READ - Récupérer une série par ID
+    // READ - Retrieve a series by ID
     @Override
     public SerieDTO getById(Long id) {
         return toDTO(findSerieOrThrow(id));
     }
 
-    // CREATE - Ajouter une série
+    // CREATE - Add a series
     @Override
     public SerieDTO create(SerieDTO dto) {
         Serie serie = new Serie();
@@ -50,7 +50,7 @@ public class SerieServiceImpl implements SerieService {
         return toDTO(serieRepository.save(serie));
     }
 
-    // UPDATE - Modifier une série
+    // UPDATE - Modify a series
     @Override
     public SerieDTO update(Long id, SerieDTO dto) {
         Serie serie = findSerieOrThrow(id);
@@ -58,7 +58,7 @@ public class SerieServiceImpl implements SerieService {
         return toDTO(serieRepository.save(serie));
     }
 
-    // DELETE - Supprimer une série
+    // DELETE - Delete a series
     @Override
     public void delete(Long id) {
         if (!serieRepository.existsById(id)) {
@@ -70,7 +70,7 @@ public class SerieServiceImpl implements SerieService {
         serieRepository.deleteById(id);
     }
 
-    // Vérifier si la série existe
+    // Check whether the series exists
     private Serie findSerieOrThrow(Long id) {
         return serieRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
@@ -78,7 +78,7 @@ public class SerieServiceImpl implements SerieService {
                         "Série introuvable : " + id));
     }
 
-    // Copier les données du DTO vers l'entité
+    // Copy the DTO data to the entity
     private void applyDto(Serie serie, SerieDTO dto) {
 
         serie.setTitle(dto.getTitle());
@@ -99,7 +99,7 @@ public class SerieServiceImpl implements SerieService {
         serie.setGenre(genre);
     }
 
-    // Convertir une entité en DTO
+    // Convert an entity to a DTO
     private SerieDTO toDTO(Serie serie) {
 
         SerieDTO dto = new SerieDTO();
