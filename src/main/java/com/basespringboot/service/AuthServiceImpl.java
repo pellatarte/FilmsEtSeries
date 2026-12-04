@@ -17,14 +17,14 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
 
-    private final UtilisateurRepository userRepository;
+    private final UtilisateurRepository utilisateurRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Override
     public UtilisateurDTO inscrire(RegisterDTO dto) {
         String email = dto.email().trim().toLowerCase();
 
-        if (userRepository.existsByEmail(email)) {
+        if (utilisateurRepository.findByEmail(email).isPresent()) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Un compte existe déjà avec cet email"
@@ -35,7 +35,7 @@ public class AuthServiceImpl implements AuthService {
         user.setUsername(dto.username().trim());
         user.setEmail(email);
         user.setPassword(passwordEncoder.encode(dto.password())); // never stored as plain text
-        return versDTO(userRepository.save(user));
+        return versDTO(utilisateurRepository.save(user), email);
     }
 
     @Override
@@ -44,20 +44,20 @@ public class AuthServiceImpl implements AuthService {
         String email = dto.email().trim().toLowerCase();
 
         // Use the same message in both cases so we do not reveal whether the email exists
-        Utilisateur user = userRepository.findByEmail(email)
+        Utilisateur user = utilisateurRepository.findByEmail(email)
                 .orElseThrow(this::identifiantsInvalides);
 
         if (!passwordEncoder.matches(dto.password(), user.getPassword())) {
             throw identifiantsInvalides();
         }
-        return versDTO(user);
+        return versDTO(user, email);
     }
 
     private ResponseStatusException identifiantsInvalides() {
         return new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Identifiants invalides");
     }
 
-    private UtilisateurDTO versDTO(Utilisateur user) {
-        return new UtilisateurDTO(user.getIdUtilisateur(), user.getNom(), user.getEmail());
+    private UtilisateurDTO versDTO(Utilisateur user, String email) {
+        return new UtilisateurDTO(user.getId(), user.getUsername(), email);
     }
 }
