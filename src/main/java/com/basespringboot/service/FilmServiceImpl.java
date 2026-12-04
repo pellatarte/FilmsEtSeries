@@ -6,6 +6,7 @@ import com.basespringboot.entity.Film;
 import com.basespringboot.entity.Genre;
 import com.basespringboot.repository.FilmRepository;
 import com.basespringboot.repository.GenreRepository;
+import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
@@ -16,17 +17,11 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class FilmServiceImpl implements FilmService {
 
     private final FilmRepository filmRepository;
     private final GenreRepository genreRepository;
-
-    public FilmServiceImpl(
-            FilmRepository filmRepository,
-            GenreRepository genreRepository) {
-        this.filmRepository = filmRepository;
-        this.genreRepository = genreRepository;
-    }
 
     @Override
     public FilmDTO creerFilm(FilmDTO dto) {

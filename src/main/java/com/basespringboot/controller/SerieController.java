@@ -2,6 +2,7 @@ package com.basespringboot.controller;
 
 import com.basespringboot.dto.SerieDTO;
 import com.basespringboot.service.SerieService;
+import lombok.RequiredArgsConstructor;
 
 import jakarta.validation.Valid;
 
@@ -12,13 +13,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/series")
+@RequiredArgsConstructor
 public class SerieController {
 
     private final SerieService serieService;
-
-    public SerieController(SerieService serieService) {
-        this.serieService = serieService;
-    }
 
     // READ - Retrieve all series
     @GetMapping

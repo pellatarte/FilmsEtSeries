@@ -3,6 +3,7 @@ package com.basespringboot.controller;
 import com.basespringboot.dto.FilmDTO;
 import com.basespringboot.service.FilmService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import java.net.URI;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
@@ -17,13 +18,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/films")
+@RequiredArgsConstructor
 public class FilmController {
 
     private final FilmService filmService;
-
-    public FilmController(FilmService filmService) {
-        this.filmService = filmService;
-    }
 
     @GetMapping
     public List<FilmDTO> listerFilms() {

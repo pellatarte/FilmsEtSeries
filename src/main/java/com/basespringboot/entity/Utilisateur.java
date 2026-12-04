@@ -6,11 +6,11 @@ Import the jakarta.persistence package
 */
 import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.NoArgsConstructor;
 import lombok.Setter; 
 
 @Entity 
-@RequiredArgsConstructor // Using this, we avoid having to code the class's constructors
+@NoArgsConstructor
 /*
 Using pre-made getter and setter functions:
 - @Getter

@@ -2,6 +2,7 @@ package com.basespringboot.controller;
 
 import com.basespringboot.service.GenreService;
 import com.basespringboot.dto.GenreDTO;
+import lombok.RequiredArgsConstructor;
 
 import jakarta.validation.Valid;
 import java.util.List;
@@ -11,13 +12,10 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/genres")
+@RequiredArgsConstructor
 public class GenreController {
 
     private final GenreService genreService;
-
-    public GenreController(GenreService genreService) {
-        this.genreService = genreService;
-    }
 
     // READ - Retrieve all genres
     @GetMapping

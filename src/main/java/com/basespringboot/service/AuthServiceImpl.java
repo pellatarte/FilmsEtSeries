@@ -5,6 +5,7 @@ import com.basespringboot.dto.RegisterDTO;
 import com.basespringboot.dto.UtilisateurDTO;
 import com.basespringboot.entity.Utilisateur;
 import com.basespringboot.repository.UtilisateurRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -13,15 +14,11 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
 
     private final UtilisateurRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-
-    public AuthServiceImpl(UtilisateurRepository userRepository, PasswordEncoder passwordEncoder) {
-        this.userRepository = userRepository;
-        this.passwordEncoder = passwordEncoder;
-    }
 
     @Override
     public UtilisateurDTO inscrire(RegisterDTO dto) {

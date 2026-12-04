@@ -5,6 +5,7 @@ import com.basespringboot.entity.Genre;
 import com.basespringboot.entity.Serie;
 import com.basespringboot.repository.GenreRepository;
 import com.basespringboot.repository.SerieRepository;
+import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -16,17 +17,11 @@ import java.util.stream.Collectors;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class SerieServiceImpl implements SerieService {
 
     private final SerieRepository serieRepository;
     private final GenreRepository genreRepository;
-
-    public SerieServiceImpl(
-            SerieRepository serieRepository,
-            GenreRepository genreRepository) {
-        this.serieRepository = serieRepository;
-        this.genreRepository = genreRepository;
-    }
 
     // READ - Retrieve all series
     @Override

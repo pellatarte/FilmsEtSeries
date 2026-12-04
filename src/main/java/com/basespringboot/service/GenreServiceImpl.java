@@ -3,6 +3,7 @@ package com.basespringboot.service;
 import com.basespringboot.dto.GenreDTO;
 import com.basespringboot.entity.Genre;
 import com.basespringboot.repository.GenreRepository;
+import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
@@ -13,13 +14,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class GenreServiceImpl implements GenreService {
 
     private final GenreRepository genreRepository;
-
-    public GenreServiceImpl(GenreRepository genreRepository) {
-        this.genreRepository = genreRepository;
-    }
 
     // READ - Retrieve all genres
     @Override
