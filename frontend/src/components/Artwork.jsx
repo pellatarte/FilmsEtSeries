@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import React from 'react';
 
 // TMDB poster references for the demonstration catalogue.
 const posters = {

@@ -1,7 +1,14 @@
 export const resources = ['films', 'series', 'genres'];
 export async function request(resource, method = 'GET', body, id) {
+  const headers = body === undefined ? {} : { 'Content-Type': 'application/json' };
+  if (!['GET','HEAD','OPTIONS'].includes(method)) {
+    const csrf = await fetch('/api/auth/csrf', {credentials:'same-origin'});
+    if (!csrf.ok) throw new Error('Impossible de récupérer le jeton CSRF');
+    const token = await csrf.json();
+    headers[token.headerName] = token.token;
+  }
   const response = await fetch(`/api/${resource}${id == null ? '' : `/${encodeURIComponent(id)}`}`, {
-    method, headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
+    method, headers, credentials:'same-origin',
     ...(body === undefined ? {} : { body: JSON.stringify(body) })
   });
   const raw = await response.text();

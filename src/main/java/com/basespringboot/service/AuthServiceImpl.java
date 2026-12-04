@@ -22,7 +22,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public UtilisateurDTO inscrire(RegisterDTO dto) {
-        String email = dto.email().trim().toLowerCase();
+        String email = dto.email().trim().toLowerCase(java.util.Locale.ROOT);
 
         if (utilisateurRepository.findByEmail(email).isPresent()) {
             throw new ResponseStatusException(
@@ -31,6 +31,12 @@ public class AuthServiceImpl implements AuthService {
             );
         }
 
+        if (utilisateurRepository.existsByUsername(dto.username().trim())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Nom d'utilisateur déjà utilisé");
+        }
+        if (dto.password().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Mot de passe trop long");
+        }
         Utilisateur user = new Utilisateur();
         user.setUsername(dto.username().trim());
         user.setEmail(email);
@@ -41,7 +47,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional(readOnly = true)
     public UtilisateurDTO verifierIdentifiants(LoginDTO dto) {
-        String email = dto.email().trim().toLowerCase();
+        String email = dto.email().trim().toLowerCase(java.util.Locale.ROOT);
 
         // Use the same message in both cases so we do not reveal whether the email exists
         Utilisateur user = utilisateurRepository.findByEmail(email)
@@ -58,6 +64,6 @@ public class AuthServiceImpl implements AuthService {
     }
 
     private UtilisateurDTO versDTO(Utilisateur user, String email) {
-        return new UtilisateurDTO(user.getId(), user.getUsername(), email);
+        return new UtilisateurDTO(user.getId(), user.getEmail(), user.getUsername(), "ADMIN".equals(user.getRole()) ? "ADMIN" : "USER");
     }
 }

@@ -3,6 +3,7 @@ package com.basespringboot.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -33,6 +34,11 @@ public class SecurityConfig {
     }
 
     @Bean
+    public CookieCsrfTokenRepository csrfTokenRepository() {
+        return CookieCsrfTokenRepository.withHttpOnlyFalse();
+    }
+
+    @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         // CSRF token loaded on every request: the XSRF-TOKEN cookie is set with the first response
@@ -42,19 +48,24 @@ public class SecurityConfig {
         http
             // CSRF: the XSRF-TOKEN cookie is readable by the client and must be sent in the X-XSRF-TOKEN header
             .csrf(csrf -> csrf
-                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                .csrfTokenRepository(csrfTokenRepository())
                 .csrfTokenRequestHandler(csrfHandler)
-                .ignoringRequestMatchers("/auth/register", "/auth/login")
+
             )
 
             // Public / protected routes
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/register", "/auth/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/auth/register", "/auth/login").permitAll()
+                .requestMatchers(HttpMethod.GET, "/auth/csrf").permitAll()
+                .requestMatchers(HttpMethod.GET, "/films", "/films/**", "/series", "/series/**", "/genres", "/genres/**").authenticated()
+                .requestMatchers("/films", "/films/**", "/series", "/series/**", "/genres", "/genres/**").hasRole("ADMIN")
                 .requestMatchers("/error").permitAll()
                 // Public catalog access (uncomment if desired):
                 // .requestMatchers(HttpMethod.GET, "/films/**", "/series/**", "/genres/**").permitAll()
                 .anyRequest().authenticated()
             )
+
+            .securityContext(sc -> sc.securityContextRepository(securityContextRepository()))
 
             // Session-based authentication (JSESSIONID cookie)
             .sessionManagement(session -> session

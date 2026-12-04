@@ -33,4 +33,6 @@ public class Utilisateur {
     @Column(nullable = false)
     private String password;
 
+    private String role = "USER";
+
 }
